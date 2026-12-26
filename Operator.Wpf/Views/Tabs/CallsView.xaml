@@ -1,0 +1,34 @@
+﻿<UserControl x:Class="Operator.Wpf.Views.Tabs.CallsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="12">
+            <TextBlock Text="Регистрация завершённого разговора. Начало вычисляется по длительности и текущему времени." VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+            <WrapPanel>
+                <StackPanel>
+                    <TextBlock Text="Звонящий" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                    <ComboBox Width="355" ItemsSource="{Binding Clients}" DisplayMemberPath="Label" SelectedItem="{Binding Caller, Mode=TwoWay}"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Номер получателя" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                    <TextBox Width="210" Text="{Binding Target, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+            </WrapPanel>
+            <WrapPanel>
+                <StackPanel>
+                    <TextBlock Text="Минуты" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                    <TextBox Width="135" Text="{Binding Minutes, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Тип соединения" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                    <ComboBox SelectedIndex="{Binding Category, Mode=TwoWay}" Width="210">
+                        <ComboBoxItem Content="По городу"/>
+                        <ComboBoxItem Content="Междугородний"/>
+                        <ComboBoxItem Content="Международный"/>
+                    </ComboBox>
+                </StackPanel>
+                <Button Content="Завершить и списать" Command="{Binding Finish}"/>
+            </WrapPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,9 @@
+C:\Users\user\Desktop\MobileOperator\Operator.Interfaces\bin\Debug\Operator.Interfaces.dll
+C:\Users\user\Desktop\MobileOperator\Operator.Interfaces\bin\Debug\Operator.Interfaces.pdb
+C:\Users\user\Desktop\MobileOperator\Operator.Interfaces\bin\Debug\Operator.Domain.dll
+C:\Users\user\Desktop\MobileOperator\Operator.Interfaces\bin\Debug\Operator.Domain.pdb
+C:\Users\user\Desktop\MobileOperator\Operator.Interfaces\obj\Debug\Operator.Interfaces.csproj.AssemblyReference.cache
+C:\Users\user\Desktop\MobileOperator\Operator.Interfaces\obj\Debug\Operator.Interfaces.csproj.CoreCompileInputs.cache
+C:\Users\user\Desktop\MobileOperator\Operator.Interfaces\obj\Debug\Operator.FC58C907.Up2Date
+C:\Users\user\Desktop\MobileOperator\Operator.Interfaces\obj\Debug\Operator.Interfaces.dll
+C:\Users\user\Desktop\MobileOperator\Operator.Interfaces\obj\Debug\Operator.Interfaces.pdb

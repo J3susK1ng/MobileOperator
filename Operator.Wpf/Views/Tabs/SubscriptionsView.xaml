@@ -1,0 +1,41 @@
+﻿<UserControl x:Class="Operator.Wpf.Views.Tabs.SubscriptionsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="12">
+            <DataGrid ItemsSource="{Binding Options}" Height="235" SelectedItem="{Binding PickedOption, Mode=TwoWay}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Код" Binding="{Binding Code, Mode=OneWay}"/>
+                    <DataGridTextColumn Header="Услуга" Binding="{Binding Name, Mode=OneWay}"/>
+                    <DataGridTextColumn Header="Подключение, ₽" Binding="{Binding Price, StringFormat=N2, Mode=OneWay}"/>
+                    <DataGridCheckBoxColumn Header="Доступна" Binding="{Binding Active, Mode=OneWay}"/>
+                    <DataGridCheckBoxColumn Header="Подключена у меня" Binding="{Binding Connected, Mode=OneWay}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <WrapPanel Visibility="{Binding IsClient, Converter={StaticResource VisibleIf}}">
+                <Button Content="Подключить" Command="{Binding Connect}"/>
+                <Button Content="Отключить" Command="{Binding Disconnect}"/>
+            </WrapPanel>
+            <WrapPanel Visibility="{Binding Admin, Converter={StaticResource VisibleIf}}">
+                <Button Content="Новая" Command="{Binding NewOption}"/>
+                <Button Content="Изменить выбранную" Command="{Binding EditOption}"/>
+            </WrapPanel>
+            <WrapPanel Visibility="{Binding Admin, Converter={StaticResource VisibleIf}}">
+                <StackPanel>
+                    <TextBlock Text="Код" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                    <TextBox Width="120" Text="{Binding OptionCode, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsNewOption}"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Название" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                    <TextBox Width="225" Text="{Binding OptionName, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Цена, ₽" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                    <TextBox Width="135" Text="{Binding OptionPrice, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+                <CheckBox Content="Доступна" Margin="9,0" VerticalAlignment="Center" IsChecked="{Binding Available}"/>
+                <Button Content="Сохранить услугу" Command="{Binding SaveOption}"/>
+            </WrapPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

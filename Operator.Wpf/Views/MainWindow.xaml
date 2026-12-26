@@ -1,0 +1,43 @@
+﻿<Window x:Class="Operator.Wpf.Views.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:tabs="clr-namespace:Operator.Wpf.Views.Tabs"
+ Title="Оператор связи" Width="1170" Height="750" MinWidth="780" MinHeight="480"
+ WindowStartupLocation="CenterScreen" Background="#EFF4F8" Language="ru-RU">
+    <DockPanel Margin="16">
+        <Border DockPanel.Dock="Top" Margin="0,0,0,12">
+            <WrapPanel>
+                <TextBlock Text="{Binding Heading}" FontSize="20" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding Live}" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                <Button Content="Обновить" Command="{Binding Refresh}"/>
+                <Button Content="Выйти" Command="{Binding Logout}"/>
+            </WrapPanel>
+        </Border>
+        <Border DockPanel.Dock="Bottom" Background="#DEEFEA" Padding="12" Margin="0,10,0,0">
+            <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Foreground="#144E45" MinHeight="20"/>
+        </Border>
+        <TabControl>
+            <TabItem Header="Тарифы">
+                <tabs:TariffsView DataContext="{Binding Tariffs}"/>
+            </TabItem>
+            <TabItem Header="Клиенты" Visibility="{Binding Admin, Converter={StaticResource VisibleIf}}">
+                <tabs:ClientsView DataContext="{Binding Clients}"/>
+            </TabItem>
+            <TabItem Header="Кабинет" Visibility="{Binding IsClient, Converter={StaticResource VisibleIf}}">
+                <tabs:AccountView DataContext="{Binding Account}"/>
+            </TabItem>
+            <TabItem Header="Конструктор тарифа" Visibility="{Binding IsClient, Converter={StaticResource VisibleIf}}">
+                <tabs:TariffBuilderView DataContext="{Binding Builder}"/>
+            </TabItem>
+            <TabItem Header="Звонки" Visibility="{Binding Admin, Converter={StaticResource VisibleIf}}">
+                <tabs:CallsView DataContext="{Binding Calls}"/>
+            </TabItem>
+            <TabItem Header="Услуги">
+                <tabs:SubscriptionsView DataContext="{Binding Subscriptions}"/>
+            </TabItem>
+            <TabItem Header="Детализация">
+                <tabs:ReportView DataContext="{Binding Report}"/>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

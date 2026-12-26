@@ -1,0 +1,78 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="15.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')"/>
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{CEAC2A96-9F10-4FF5-B91F-9E79FE6B0619}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Operator.BLL</RootNamespace>
+    <AssemblyName>Operator.BLL</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <LangVersion>7.3</LangVersion>
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System"/>
+    <Reference Include="System.Core"/>
+    <Reference Include="System.Xml"/>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Security\PasswordHasher.cs"/>
+    <Compile Include="Security\UserSession.cs"/>
+    <Compile Include="Services\BillingService.cs"/>
+    <Compile Include="Services\CallService.cs"/>
+    <Compile Include="Services\DirectoryService.cs"/>
+    <Compile Include="Services\IdentityService.cs"/>
+    <Compile Include="Services\ReportService.cs"/>
+    <Compile Include="Services\SubscriptionService.cs"/>
+    <Compile Include="Services\TariffService.cs"/>
+    <Compile Include="Validation\Guard.cs"/>
+    <Compile Include="Composition\ContainerCheck.cs"/>
+    <Compile Include="Composition\ServiceCollectionExtensions.cs"/>
+    <Compile Include="Services\AccountLedger.cs"/>
+    <Compile Include="Services\BusinessClock.cs"/>
+    <Compile Include="Services\TariffBuilderService.cs"/>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs"/>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Operator.Interfaces\Operator.Interfaces.csproj">
+      <Project>{844841dc-5ecf-4dff-9cbe-b3d72cfb3c58}</Project>
+      <Name>Operator.Interfaces</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Operator.DAL\Operator.DAL.csproj">
+      <Project>{1f07ec84-10be-4238-b70d-541595f316e1}</Project>
+      <Name>Operator.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Operator.Domain\Operator.Domain.csproj">
+      <Project>{ec83581d-22ab-4a79-8cee-9e85e69a1bce}</Project>
+      <Name>Operator.Domain</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0"/>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>

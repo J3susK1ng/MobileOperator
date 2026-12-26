@@ -1,0 +1,66 @@
+﻿<UserControl x:Class="Operator.Wpf.Views.Tabs.TariffsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="12">
+            <WrapPanel>
+                <StackPanel>
+                    <TextBlock Text="Показать" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                    <ComboBox Width="245" SelectedIndex="{Binding PlanFilter, Mode=TwoWay}">
+                        <ComboBoxItem Content="Все тарифы"/>
+                        <ComboBoxItem Content="Для физических лиц"/>
+                        <ComboBoxItem Content="Для юридических лиц"/>
+                    </ComboBox>
+                </StackPanel>
+            </WrapPanel>
+            <DataGrid ItemsSource="{Binding FilteredPlans}" Height="235" SelectedItem="{Binding PickedPlan, Mode=TwoWay}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Тариф" Binding="{Binding Name, Mode=OneWay}"/>
+                    <DataGridCheckBoxColumn Header="Для юрлиц" Binding="{Binding Corporate, Mode=OneWay}"/>
+                    <DataGridTextColumn Header="Переход, ₽" Binding="{Binding Fee, StringFormat=N2, Mode=OneWay}"/>
+                    <DataGridTextColumn Header="Город" Binding="{Binding Local, StringFormat=N2, Mode=OneWay}"/>
+                    <DataGridTextColumn Header="Межгород" Binding="{Binding Intercity, StringFormat=N2, Mode=OneWay}"/>
+                    <DataGridTextColumn Header="За рубеж" Binding="{Binding International, StringFormat=N2, Mode=OneWay}"/>
+                    <DataGridTextColumn Header="Пакет, МБ" Binding="{Binding InternetMb, Mode=OneWay}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock Text="Цены указаны в рублях. В кабинете доступны только подходящие варианты перехода." VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+            <WrapPanel Visibility="{Binding Admin, Converter={StaticResource VisibleIf}}">
+                <Button Content="Новый" Command="{Binding NewPlan}"/>
+                <Button Content="Изменить выбранный" Command="{Binding EditPlan}"/>
+                <Button Content="В архив" Command="{Binding ArchivePlan}"/>
+            </WrapPanel>
+            <WrapPanel Visibility="{Binding Admin, Converter={StaticResource VisibleIf}}">
+                <TextBlock Text="{Binding PlanTitle}" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                <StackPanel>
+                    <TextBlock Text="Название" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                    <TextBox Width="215" Text="{Binding PlanName, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+                <CheckBox Content="Корпоративный" Margin="9,0" VerticalAlignment="Center" IsChecked="{Binding Corporate}"/>
+            </WrapPanel>
+            <WrapPanel Visibility="{Binding Admin, Converter={StaticResource VisibleIf}}">
+                <StackPanel>
+                    <TextBlock Text="Переход, ₽" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                    <TextBox Width="112" Text="{Binding Fee, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Город" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                    <TextBox Width="112" Text="{Binding City, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Межгород" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                    <TextBox Width="112" Text="{Binding Inter, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Международный" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                    <TextBox Width="112" Text="{Binding World, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Интернет, МБ" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                    <TextBox Width="112" Text="{Binding Mb, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+                <Button Content="Сохранить тариф" Command="{Binding SavePlan}"/>
+            </WrapPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,6 @@
+C:\Users\user\Desktop\MobileOperator\Operator.Domain\bin\Debug\Operator.Domain.dll
+C:\Users\user\Desktop\MobileOperator\Operator.Domain\bin\Debug\Operator.Domain.pdb
+C:\Users\user\Desktop\MobileOperator\Operator.Domain\obj\Debug\Operator.Domain.csproj.AssemblyReference.cache
+C:\Users\user\Desktop\MobileOperator\Operator.Domain\obj\Debug\Operator.Domain.csproj.CoreCompileInputs.cache
+C:\Users\user\Desktop\MobileOperator\Operator.Domain\obj\Debug\Operator.Domain.dll
+C:\Users\user\Desktop\MobileOperator\Operator.Domain\obj\Debug\Operator.Domain.pdb

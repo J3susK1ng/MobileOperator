@@ -1,0 +1,50 @@
+﻿<UserControl x:Class="Operator.Wpf.Views.Tabs.ClientsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="12">
+            <WrapPanel>
+                <StackPanel>
+                    <TextBlock Text="Часть имени или номера" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                    <TextBox Width="260" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+                <Button Content="Найти" Command="{Binding FindClient}"/>
+            </WrapPanel>
+            <DataGrid ItemsSource="{Binding Found}" Height="235" SelectedItem="{Binding PickedClient, Mode=TwoWay}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Имя или организация" Binding="{Binding Name, Mode=OneWay}"/>
+                    <DataGridTextColumn Header="Телефон" Binding="{Binding Phone, Mode=OneWay}"/>
+                    <DataGridCheckBoxColumn Header="Юрлицо" Binding="{Binding Company, Mode=OneWay}"/>
+                    <DataGridTextColumn Header="Тариф" Binding="{Binding Plan, Mode=OneWay}"/>
+                    <DataGridTextColumn Header="Баланс, ₽" Binding="{Binding Rubles, StringFormat=N2, Mode=OneWay}"/>
+                    <DataGridCheckBoxColumn Header="Активен" Binding="{Binding Active, Mode=OneWay}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <WrapPanel>
+                <Button Content="Новый" Command="{Binding NewClient}"/>
+                <Button Content="Изменить выбранного" Command="{Binding EditClient}"/>
+                <Button Content="Создать вход" Command="{Binding AddLogin}"/>
+            </WrapPanel>
+            <WrapPanel>
+                <TextBlock Text="{Binding ClientTitle}" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                <StackPanel>
+                    <TextBlock Text="Имя или организация" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                    <TextBox Width="250" Text="{Binding ClientName, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Телефон" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                    <TextBox Width="190" Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+            </WrapPanel>
+            <WrapPanel>
+                <CheckBox Content="Юрлицо" Margin="9,0" VerticalAlignment="Center" IsChecked="{Binding Company}" IsEnabled="{Binding AddingClient}"/>
+                <StackPanel>
+                    <TextBlock Text="Первый тариф" VerticalAlignment="Center" Margin="4" TextWrapping="Wrap"/>
+                    <ComboBox Width="220" ItemsSource="{Binding InitialPlans}" DisplayMemberPath="Name" SelectedItem="{Binding InitialPlan, Mode=TwoWay}" IsEnabled="{Binding AddingClient}"/>
+                </StackPanel>
+                <CheckBox Content="Активен" Margin="9,0" VerticalAlignment="Center" IsChecked="{Binding Enabled}"/>
+                <Button Content="Сохранить клиента" Command="{Binding SaveClient}"/>
+            </WrapPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
