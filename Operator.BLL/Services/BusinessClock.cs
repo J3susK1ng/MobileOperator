@@ -1,5 +1,5 @@
 ﻿using System;
-using Operator.Domain;
+using Operator.BLL.Validation;
 using Operator.Interfaces.Services;
 
 namespace Operator.BLL.Services

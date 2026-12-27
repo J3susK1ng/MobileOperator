@@ -5,6 +5,7 @@ using Operator.Domain;
 using Operator.Interfaces.DTO;
 using Operator.Interfaces.Repositories;
 using Operator.Interfaces.Services;
+using Operator.BLL.Pricing;
 
 namespace Operator.BLL.Services
 {
@@ -50,7 +51,7 @@ namespace Operator.BLL.Services
                 if (item.Id == 0)
                 {
                     var plan = db.Tariffs.GetById(item.TariffId);
-                    Guard.Check(plan != null && plan.Active && plan.Fits(item.Company),
+                    Guard.Check(plan != null && plan.Active && TariffRules.Fits(plan, item.Company),
                         "Выберите тариф подходящего типа.");
                     db.Clients.Create(new Subscriber
                     {

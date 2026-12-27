@@ -18,7 +18,7 @@ namespace Operator.DAL.Repositories
 
         public List<Tariff> GetAvailableTariffs(bool? corporate)
         {
-            var tariffs = db.Tariffs.AsNoTracking().Where(t => t.Active && !t.Name.StartsWith(TariffPricing.Prefix));
+            var tariffs = db.Tariffs.AsNoTracking().Where(t => t.Active && !t.Name.StartsWith(Tariff.CustomPrefix));
             if (corporate.HasValue)
             {
                 bool required = corporate.Value;
@@ -29,7 +29,7 @@ namespace Operator.DAL.Repositories
 
         public List<Tariff> GetCustomTariffs(long subscriberId)
         {
-            string prefix = TariffPricing.OwnerPrefix(subscriberId);
+            string prefix = Tariff.OwnerPrefix(subscriberId);
 
             return db.Tariffs.AsNoTracking().Where(t => !t.Active && t.Name.StartsWith(prefix) && db.Subscribers.Any(s => s.Id == subscriberId && s.TariffId == t.Id)).ToList();
         }

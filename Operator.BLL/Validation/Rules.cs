@@ -2,9 +2,9 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace Operator.Domain
+namespace Operator.BLL.Validation
 {
-    public static class Rules
+    internal static class Rules
     {
         public static string Text(string value, int max)
         {

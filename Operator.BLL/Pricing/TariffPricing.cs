@@ -1,11 +1,13 @@
 ﻿using System;
 using System.Globalization;
+using Operator.Domain;
+using Operator.BLL.Validation;
 
-namespace Operator.Domain
+namespace Operator.BLL.Pricing
 {
-    public sealed class TariffPricing
+    internal sealed class TariffPricing
     {
-        public const string Prefix = "Свой тариф · ";
+        public const string Prefix = Tariff.CustomPrefix;
         public const long BaseFee = 5000;
         private const long BlockFee = 500;
         private const long RateStepFee = 1000;
@@ -42,16 +44,11 @@ namespace Operator.Domain
             return (max - rate) / step * RateStepFee;
         }
 
-        public static string OwnerPrefix(long clientId)
-        {
-            return Prefix + "#" + clientId.ToString(CultureInfo.InvariantCulture) + " ";
-        }
-
         public static string MakeName(long clientId, string title, int version = 1)
         {
             string versionText = version == 1 ? "" : "v" + version.ToString(CultureInfo.InvariantCulture) + " ";
 
-            string name = OwnerPrefix(clientId) + versionText + ". " + Rules.Text(title, 60);
+            string name = Tariff.OwnerPrefix(clientId) + versionText + ". " + Rules.Text(title, 60);
 
             return Rules.Text(name, 100);
         }

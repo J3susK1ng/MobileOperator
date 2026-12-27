@@ -6,6 +6,7 @@ using Operator.Domain;
 using Operator.Interfaces.DTO;
 using Operator.Interfaces.Repositories;
 using Operator.Interfaces.Services;
+using Operator.BLL.Pricing;
 
 namespace Operator.BLL.Services
 {
@@ -75,7 +76,7 @@ namespace Operator.BLL.Services
                 Guard.Fresh(db, key);
                 Subscriber c = Guard.Active(db, id);
                 Tariff t = db.Tariffs.GetById(tariffId);
-                Guard.Check(t != null && t.Active && t.Fits(c.Company), "Тариф недоступен для этого типа клиента.");
+                Guard.Check(t != null && t.Active && TariffRules.Fits(t, c.Company), "Тариф недоступен для этого типа клиента.");
                 Guard.Check(t.Fee == expectedFee, "Цена изменилась. Обновите список тарифов.");
                 Guard.Check(t.Id != c.TariffId, "Тариф уже подключён.");
                 Guard.Check(t.Fee == 0 || c.Balance >= t.Fee, "Недостаточно средств.");

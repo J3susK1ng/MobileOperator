@@ -4,6 +4,7 @@ using Operator.Domain;
 using Operator.Interfaces.DTO;
 using Operator.Interfaces.Repositories;
 using Operator.Interfaces.Services;
+using Operator.BLL.Pricing;
 
 namespace Operator.BLL.Services
 {
@@ -51,7 +52,7 @@ namespace Operator.BLL.Services
 
                 var plan = db.Tariffs.GetByName(name);
 
-                while(plan != null && (plan.Active || !plan.Fits(client.Company) || !price.SameTerms(plan) || plan.Fee != price.Total))
+                while(plan != null && (plan.Active || !TariffRules.Fits(plan, client.Company) || !price.SameTerms(plan) || plan.Fee != price.Total))
                 {
                     version++;
 

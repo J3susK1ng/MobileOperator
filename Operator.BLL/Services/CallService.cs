@@ -3,6 +3,7 @@ using Operator.BLL.Validation;
 using Operator.Domain;
 using Operator.Interfaces.Repositories;
 using Operator.Interfaces.Services;
+using Operator.BLL.Pricing;
 
 namespace Operator.BLL.Services
 {
@@ -37,13 +38,14 @@ namespace Operator.BLL.Services
                 var t = db.Tariffs.GetById(callerAccount.TariffId);
                 Guard.Check(t != null, "Тариф не найден.");
                 var kind = (CallType)type;
-                long cost = t.Cost(kind, length);
+                long rate = CallPricing.Rate(t, kind);
+                long cost = CallPricing.Cost(rate, length);
                 db.Calls.Create(new Call
                 {
                     OperationId = key, CallerId = callerAccount.Id, ReceiverId = to?.Id,
                     CallerPhone = callerAccount.Phone, ReceiverPhone = target, Started = start,
                     Minutes = length, Kind = type, TariffId = t.Id,
-                    Rate = t.Rate(kind), Cost = cost
+                    Rate = rate, Cost = cost
                 });
                 AccountLedger.Post(db, end, key, callerAccount, -cost, "Call", target);
                 return cost / 100m;
